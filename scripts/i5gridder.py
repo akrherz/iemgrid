@@ -219,6 +219,8 @@ def wwa(grids, valid, _iarchive):
             transform=transform,
             out_shape=grids["wawa"].shape,
         )
+        # Flip the grid to match the writer
+        arr = np.flipud(arr)
         shp = grids["wawa"].shape
         for i in range(shp[0]):
             for j in range(shp[1]):
